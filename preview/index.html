@@ -143,6 +143,8 @@ function cardHtml(c){
  var src=c.src==='HCI'?'HCI · '+c.hv+(c.hv==1?' sale':' sales')+(c.stale?' (last seen '+c.stale+')':''):(c.src==='CollX'?(c.p>100?'CollX · unverified':'CollX'):c.src==='Sales'?'Recent sales'+(c.note?' · '+c.note:''):c.src==='Placeholder'?'Placeholder value':c.src==='Estimate'?'Estimate from similar cards':c.src==='Web'?'Web estimate'+(c.note?' · '+c.note:''):'No price yet');
  if(c.hold!=null)src+=' · last week\'s price (new '+money(c.hold)+' being checked)';
  if(c.src==='HCI'&&c.hu)src='<a href="'+esc(c.hu)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+src+'</a>';
+ else if(c.sl&&c.sl.length)src+='<br>Sold: '+c.sl.map(function(s){return '<a href="'+esc(s.u)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+money(s.p)+' ('+esc(String(s.d).slice(5).replace('-','/'))+')</a>';}).join(' · ');
+ else if((c.src==='Sales'||c.src==='Web')&&c.hu)src='<a href="'+esc(c.hu)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+src+'</a>';
  var tier=(c.sn&&c.sn<=10)?' t-ssp':((c.sn&&c.sn<=50)||(c.tags||[]).indexOf('AU')>=0)?' t-rare':'';
  return '<div class="card'+tier+'"><div class="flipbox" onclick="flip(this)" data-b="'+esc(c.b)+'"><div class="inner"><div class="face front"><img loading="lazy" src="'+esc(c.f)+'" alt=""></div><div class="face back">Loading back...</div></div></div>'+
  '<div class="info"><b>'+esc(c.n)+'</b><div class="sub">'+esc(c.set)+' #'+esc(c.num)+'</div>'+(c.par?'<div class="par">'+esc(c.par)+'</div>':'')+'<div class="badges">'+bd+'</div>'+
