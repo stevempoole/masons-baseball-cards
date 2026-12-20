@@ -192,10 +192,12 @@ function history_(){
 if(sessionStorage.getItem('mbcPrev')==='1')openApp();
 </script><!-- Card Vault v2 motion layer: 3D tilt + holo foil, scroll reveals, count-up, view transitions, card spotlight. Respects reduced motion. -->
 <style>
+html,body{overflow-x:clip;max-width:100%}
+#v2-bg{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){
- body:before,body:after{content:'';position:fixed;z-index:-1;width:46vmax;height:46vmax;border-radius:50%;filter:blur(80px);opacity:.35;pointer-events:none;animation:orb 22s ease-in-out infinite alternate}
- body:before{background:#ff5a1f;left:-12vmax;top:-14vmax}
- body:after{background:#3b82f6;right:-14vmax;bottom:-16vmax;animation-duration:28s;animation-direction:alternate-reverse;opacity:.22}
+ #v2-bg:before,#v2-bg:after{content:'';position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(80px);opacity:.35;animation:orb 22s ease-in-out infinite alternate}
+ #v2-bg:before{background:#ff5a1f;left:-12vmax;top:-14vmax}
+ #v2-bg:after{background:#3b82f6;right:-14vmax;bottom:-16vmax;animation-duration:28s;animation-direction:alternate-reverse;opacity:.22}
  @keyframes orb{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8vmax,6vmax) scale(1.15)}100%{transform:translate(-4vmax,10vmax) scale(.95)}}
  header h1{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
  header .tag{animation:rise .9s .15s cubic-bezier(.2,.8,.2,1) both}
@@ -245,7 +247,7 @@ if(sessionStorage.getItem('mbcPrev')==='1')openApp();
 ::view-transition-group(v2card){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){.card.t-ssp{animation:none}.card{transform:none!important}}
 </style>
-<div id="v2-spot" onclick="if(event.target===this)v2Close()"><button class="x" onclick="v2Close()">×</button><div class="box"><div class="big" onclick="this.classList.toggle('flip')"><div class="in"><div class="fc fr"><img alt=""></div><div class="fc bk"><img alt=""></div></div></div><div class="det"></div><div class="hint">Tap the card to flip it</div></div></div>
+<div id="v2-bg"></div><div id="v2-spot" onclick="if(event.target===this)v2Close()"><button class="x" onclick="v2Close()">×</button><div class="box"><div class="big" onclick="this.classList.toggle('flip')"><div class="in"><div class="fc fr"><img alt=""></div><div class="fc bk"><img alt=""></div></div></div><div class="det"></div><div class="hint">Tap the card to flip it</div></div></div>
 <script>
 (function(){
 var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches, HOVER=window.matchMedia('(hover: hover)').matches;
